@@ -1,0 +1,501 @@
+{
+  "id": "21b30997-9650-409b-81d5-0b5111de385a",
+  "revision": 0,
+  "last_node_id": 27,
+  "last_link_id": 67,
+  "nodes": [
+    {
+      "id": 19,
+      "type": "ResolutionSelector",
+      "pos": [
+        -1190,
+        -30
+      ],
+      "size": [
+        280,
+        190
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "showAdvanced": true,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            40,
+            49,
+            51
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            41,
+            50,
+            52
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "1:1 (Square)",
+        1,
+        16
+      ]
+    },
+    {
+      "id": 25,
+      "type": "CreateBoundingBoxes",
+      "pos": [
+        -740,
+        0
+      ],
+      "size": [
+        440,
+        680
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "background",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "bboxes",
+          "shape": 7,
+          "type": "BOUNDING_BOX,ARRAY,STRING",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 49
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "bboxes",
+          "type": "BOUNDING_BOX",
+          "links": []
+        },
+        {
+          "name": "elements",
+          "type": "ARRAY",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateBoundingBoxes"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        [
+          {
+            "x": 60,
+            "y": 48,
+            "width": 400,
+            "height": 48,
+            "metadata": {
+              "type": "text",
+              "text": "LOONG LAB   /   01",
+              "desc": "Small orange monospaced masthead, flush left",
+              "palette": []
+            }
+          },
+          {
+            "x": 56,
+            "y": 115,
+            "width": 910,
+            "height": 195,
+            "metadata": {
+              "type": "text",
+              "text": "算力之城",
+              "desc": "Four large, bold white Chinese characters on one horizontal line, geometric sans serif, tracking wide, sharp strokes",
+              "palette": []
+            }
+          },
+          {
+            "x": 28,
+            "y": 315,
+            "width": 968,
+            "height": 520,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "A floating photonic chip housing a tiny luminous server city. Isometric view, glass and brushed titanium, a single brilliant orange optical cable crosses the cold blue data streams.",
+              "palette": []
+            }
+          },
+          {
+            "x": 65,
+            "y": 875,
+            "width": 810,
+            "height": 76,
+            "metadata": {
+              "type": "text",
+              "text": "从一颗芯片到一座城市",
+              "desc": "Single line of clear white Chinese text aligned left, medium weight",
+              "palette": []
+            }
+          }
+        ],
+        [
+          {
+            "x": 60,
+            "y": 48,
+            "width": 400,
+            "height": 48,
+            "metadata": {
+              "type": "text",
+              "text": "LOONG LAB   /   01",
+              "desc": "Small orange monospaced masthead, flush left",
+              "palette": []
+            }
+          },
+          {
+            "x": 56,
+            "y": 115,
+            "width": 910,
+            "height": 195,
+            "metadata": {
+              "type": "text",
+              "text": "算力之城",
+              "desc": "Four large, bold white Chinese characters on one horizontal line, geometric sans serif, tracking wide, sharp strokes",
+              "palette": []
+            }
+          },
+          {
+            "x": 28,
+            "y": 315,
+            "width": 968,
+            "height": 520,
+            "metadata": {
+              "type": "obj",
+              "text": "",
+              "desc": "A floating photonic chip housing a tiny luminous server city. Isometric view, glass and brushed titanium, a single brilliant orange optical cable crosses the cold blue data streams.",
+              "palette": []
+            }
+          },
+          {
+            "x": 65,
+            "y": 875,
+            "width": 810,
+            "height": 76,
+            "metadata": {
+              "type": "text",
+              "text": "从一颗芯片到一座城市",
+              "desc": "Single line of clear white Chinese text aligned left, medium weight",
+              "palette": []
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": 27,
+      "type": "MOSSImageLayoutPrompt",
+      "pos": [
+        -240,
+        0
+      ],
+      "size": [
+        420,
+        340
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "element",
+          "type": "ARRAY",
+          "link": 47
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 51
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 52
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            67
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MOSSImageLayoutPrompt"
+      },
+      "widgets_values": [
+        "一张方形中文科技展览海报。深午夜蓝背景，微距硬件摄影与精密金属工业设计，中央一枚悬空的半透明光子芯片，内部微缩服务器机架像夜间城市，冰蓝光纤从芯片边缘向两侧汇流，一根橙色光纤穿过透明玻璃，清晰的折射和边缘高光。顶部留深色净空，底部细橙线和小字。瑞士平面设计，层次分明，克制留白。仅出现指定文字，无水印。",
+        1024,
+        1024,
+        ""
+      ]
+    },
+    {
+      "id": 18,
+      "type": "MossBridgeGenerate",
+      "pos": [
+        740,
+        -40
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 67
+        },
+        {
+          "name": "negative",
+          "type": "STRING",
+          "widget": {
+            "name": "negative"
+          },
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 40
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 41
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "keep_alive",
+          "type": "INT",
+          "widget": {
+            "name": "keep_alive"
+          },
+          "link": null
+        },
+        {
+          "name": "reference",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MossBridgeGenerate"
+      },
+      "widgets_values": [
+        "",
+        "低质量，模糊，畸形，水印，乱码",
+        1024,
+        1024,
+        42,
+        25,
+        2.5,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [
+        1260,
+        -40
+      ],
+      "size": [
+        570,
+        700
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "MOSS_CPP/"
+      ]
+    }
+  ],
+  "links": [
+    [
+      22,
+      18,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      40,
+      19,
+      0,
+      18,
+      2,
+      "INT"
+    ],
+    [
+      41,
+      19,
+      1,
+      18,
+      3,
+      "INT"
+    ],
+    [
+      47,
+      25,
+      2,
+      27,
+      0,
+      "ARRAY"
+    ],
+    [
+      49,
+      19,
+      0,
+      25,
+      2,
+      "INT"
+    ],
+    [
+      50,
+      19,
+      1,
+      25,
+      3,
+      "INT"
+    ],
+    [
+      67,
+      27,
+      0,
+      18,
+      0,
+      "STRING"
+    ],
+    [
+      51,
+      19,
+      0,
+      27,
+      1,
+      "INT"
+    ],
+    [
+      52,
+      19,
+      1,
+      27,
+      2,
+      "INT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
