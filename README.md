@@ -1,6 +1,6 @@
 # MOSS-Image C++ / CUDA for ComfyUI
 
-[简体中文](README.zh-CN.md) · [Download v0.1.0](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.1.0) · [Example workflows](example_workflows)
+[简体中文](README.zh-CN.md) · [Download v0.1.1](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.1.1) · [Example workflows](example_workflows)
 
 Run [MOSS-Image SFT](https://github.com/OpenMOSS/MOSS-Image) with the **MossInfer C++ / CUDA backend** inside ComfyUI. A Python custom node sends requests to a local `moss-server` process over stdin/stdout and returns a standard `IMAGE` and a JSON timing string. No extra HTTP server. Keep your original PyTorch workflows alongside it.
 
@@ -40,6 +40,20 @@ mossinfer/sft/                                      # bundle metadata and tokeni
    ```
 
 5. Restart ComfyUI. Search for **MOSS Image · C++ (MossBridge)** (`MossBridgeGenerate`) or drag an example JSON onto the canvas. Start with `01`, enter a prompt and run. No separate CLIP, VAE or KSampler node is needed.
+
+## Missing `MossBridgeGenerate`?
+
+**Restart the ComfyUI backend after installation.** Browser refresh alone cannot load a new Python node. Save your canvas, wait for the queue to empty, restart ComfyUI, then refresh the browser and reopen the workflow.
+
+- Check `/api/object_info/MossBridgeGenerate` on your ComfyUI server. A response containing `MossBridgeGenerate` means the node is registered. If the tab still shows a placeholder, hard-refresh and reopen the JSON.
+- If the response is `{}`, check the startup log for import errors. Ensure `__init__.py` is directly under `custom_nodes/ComfyUI-MOSS-Image-CPP/`, not inside a second nested folder, and custom nodes are enabled.
+- If the node appears but execution fails, check `MOSS_SERVER_PATH`, the bundle and model files. The external engine is started on demand, not during node discovery.
+
+### Prompt fields
+
+In example 01 the upper box is the positive prompt and the lower box is the negative prompt. Both support multiple lines. Example 02 wires the positive input to the layout node, so edit the scene there. The negative field stays editable.
+
+![MossBridge node showing both multiline prompt fields](docs/mossbridge-node.png)
 
 ## Workflows
 
