@@ -1,0 +1,372 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        370,
+        180
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 08 · 原图与独立精修\n\n使用固定种子。只改精修节点时，ComfyUI 可复用上游缓存。将图片和提示词改接到本地素材即可处理已有作品。"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "MossBridgeSimple",
+      "pos": [
+        420,
+        0
+      ],
+      "size": [
+        440,
+        650
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "hint",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            1,
+            4
+          ]
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            2,
+            5
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "MOSS 一键文生图",
+      "properties": {
+        "Node name for S&R": "MossBridgeSimple"
+      },
+      "widgets_values": [
+        "黄昏的小镇屋顶上空，一头巨大的蓝鲸缓缓游过云层；街灯初亮，暖金色的窗光映着远处的山，宁静而梦幻的电影感插画。",
+        "模糊，水印，文字，过度饱和",
+        true,
+        0,
+        768,
+        768,
+        42,
+        25,
+        2.5,
+        "er_sde",
+        "simple",
+        false,
+        false,
+        1.5,
+        0.35,
+        30
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SaveImage",
+      "pos": [
+        900,
+        0
+      ],
+      "size": [
+        355,
+        360
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "保存原图",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "MOSS_Draft"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "pos": [
+        900,
+        420
+      ],
+      "size": [
+        355,
+        210
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "实际提示词",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        900,
+        690
+      ],
+      "size": [
+        355,
+        150
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "运行信息",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 6,
+      "type": "MossBridgeRefine",
+      "pos": [
+        1320,
+        0
+      ],
+      "size": [
+        410,
+        610
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 5,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "model",
+          "type": "MOSS_MODEL",
+          "link": null
+        },
+        {
+          "name": "lora",
+          "type": "MOSS_LORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "独立精修 · 调整重绘强度",
+      "properties": {
+        "Node name for S&R": "MossBridgeRefine"
+      },
+      "widgets_values": [
+        "",
+        "模糊，水印",
+        1.5,
+        0.35,
+        42,
+        25,
+        2.5,
+        "er_sde",
+        "simple",
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "pos": [
+        1790,
+        0
+      ],
+      "size": [
+        460,
+        530
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "保存精修图",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "MOSS_Refined"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      1,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      2,
+      2,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      2,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      2,
+      1,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.58,
+      "offset": [
+        120,
+        180
+      ]
+    }
+  },
+  "version": 0.4,
+  "id": "fb7e46c0-87b5-4f8e-97dd-0c07ec298113"
+}

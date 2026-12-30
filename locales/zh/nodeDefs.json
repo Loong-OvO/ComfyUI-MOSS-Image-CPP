@@ -1,0 +1,455 @@
+{
+  "MossBridgeGenerate": {
+    "display_name": "MOSS · 文生图与编辑（兼容版）",
+    "inputs": {
+      "prompt": {
+        "name": "正向提示词"
+      },
+      "negative": {
+        "name": "反向提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "seed": {
+        "name": "随机种子"
+      },
+      "steps": {
+        "name": "采样步数"
+      },
+      "cfg": {
+        "name": "引导强度"
+      },
+      "keep_alive": {
+        "name": "显存保留（秒）"
+      },
+      "reference": {
+        "name": "参考图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片"
+      },
+      "1": {
+        "name": "推理信息"
+      }
+    }
+  },
+  "MossBridgeSimple": {
+    "display_name": "MOSS · 一体化文生图",
+    "inputs": {
+      "prompt": {
+        "name": "正向提示词"
+      },
+      "negative": {
+        "name": "反向提示词"
+      },
+      "enhance": {
+        "name": "智能扩写"
+      },
+      "enhance_seed": {
+        "name": "扩写种子"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "seed": {
+        "name": "随机种子"
+      },
+      "steps": {
+        "name": "采样步数"
+      },
+      "cfg": {
+        "name": "引导强度"
+      },
+      "sampler": {
+        "name": "采样器"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "slg": {
+        "name": "跳层引导"
+      },
+      "hires": {
+        "name": "高清二次重绘"
+      },
+      "scale": {
+        "name": "放大倍数"
+      },
+      "strength": {
+        "name": "二次重绘强度"
+      },
+      "keep_alive": {
+        "name": "显存保留（秒）"
+      },
+      "hint": {
+        "name": "扩写参考图"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片"
+      },
+      "1": {
+        "name": "正向提示词"
+      },
+      "2": {
+        "name": "推理信息"
+      }
+    }
+  },
+  "MossBridgeEnhance": {
+    "display_name": "MOSS · 智能扩写",
+    "inputs": {
+      "prompt": {
+        "name": "正向提示词"
+      },
+      "enabled": {
+        "name": "启用"
+      },
+      "seed": {
+        "name": "随机种子"
+      },
+      "image": {
+        "name": "图片"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "正向提示词"
+      }
+    }
+  },
+  "MossBridgeModel": {
+    "display_name": "MOSS · 模型选择",
+    "inputs": {
+      "dit": {
+        "name": "绘图模型"
+      },
+      "encoder": {
+        "name": "文本编码器"
+      },
+      "vae": {
+        "name": "图像编解码器"
+      },
+      "mode": {
+        "name": "内存策略"
+      },
+      "tier": {
+        "name": "推理档位"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "模型"
+      }
+    }
+  },
+  "MossBridgeSampling": {
+    "display_name": "MOSS · 采样设置",
+    "inputs": {
+      "seed": {
+        "name": "随机种子"
+      },
+      "steps": {
+        "name": "采样步数"
+      },
+      "cfg": {
+        "name": "引导强度"
+      },
+      "sampler": {
+        "name": "采样器"
+      },
+      "scheduler": {
+        "name": "调度器"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "采样设置"
+      }
+    }
+  },
+  "MossBridgeHires": {
+    "display_name": "MOSS · 高清二次重绘",
+    "inputs": {
+      "enabled": {
+        "name": "启用"
+      },
+      "scale": {
+        "name": "放大倍数"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "steps": {
+        "name": "采样步数"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "高清二次重绘"
+      }
+    }
+  },
+  "MossBridgeSLG": {
+    "display_name": "MOSS · 跳层引导",
+    "inputs": {
+      "enabled": {
+        "name": "启用"
+      },
+      "layers": {
+        "name": "跳层编号"
+      },
+      "scale": {
+        "name": "引导强度"
+      },
+      "start": {
+        "name": "开始比例"
+      },
+      "stop": {
+        "name": "结束比例"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "跳层引导"
+      }
+    }
+  },
+  "MossBridgeRender": {
+    "display_name": "MOSS · 模块化生成",
+    "inputs": {
+      "model": {
+        "name": "模型"
+      },
+      "sampling": {
+        "name": "采样设置"
+      },
+      "prompt": {
+        "name": "正向提示词"
+      },
+      "negative": {
+        "name": "反向提示词"
+      },
+      "width": {
+        "name": "宽度"
+      },
+      "height": {
+        "name": "高度"
+      },
+      "keep_alive": {
+        "name": "显存保留（秒）"
+      },
+      "hires": {
+        "name": "高清二次重绘"
+      },
+      "slg": {
+        "name": "跳层引导"
+      },
+      "lora": {
+        "name": "LoRA"
+      },
+      "source": {
+        "name": "图像输入"
+      },
+      "control": {
+        "name": "结构控制"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片"
+      },
+      "1": {
+        "name": "推理信息"
+      }
+    }
+  },
+  "MossBridgePreset": {
+    "display_name": "MOSS · 画质预设",
+    "inputs": {
+      "quality": {
+        "name": "画质"
+      },
+      "seed": {
+        "name": "随机种子"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "采样设置"
+      }
+    }
+  },
+  "MossBridgeLora": {
+    "display_name": "MOSS · LoRA加载",
+    "inputs": {
+      "name": {
+        "name": "模型文件"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "previous": {
+        "name": "上一组 LoRA"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "LoRA"
+      }
+    }
+  },
+  "MossBridgeImg2Img": {
+    "display_name": "MOSS · 图生图",
+    "inputs": {
+      "image": {
+        "name": "图片"
+      },
+      "denoise_strength": {
+        "name": "重绘强度"
+      },
+      "resize": {
+        "name": "尺寸适配"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像输入"
+      }
+    }
+  },
+  "MossBridgeInpaint": {
+    "display_name": "MOSS · 局部重绘",
+    "inputs": {
+      "image": {
+        "name": "图片"
+      },
+      "denoise_strength": {
+        "name": "重绘强度"
+      },
+      "resize": {
+        "name": "尺寸适配"
+      },
+      "mask": {
+        "name": "遮罩"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像输入"
+      }
+    }
+  },
+  "MossBridgeReference": {
+    "display_name": "MOSS · 参考图编辑",
+    "inputs": {
+      "image": {
+        "name": "图片"
+      },
+      "max_edge": {
+        "name": "最长边"
+      },
+      "auto_edit_lora": {
+        "name": "自动加载编辑 LoRA"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像输入"
+      }
+    }
+  },
+  "MossBridgeControl": {
+    "display_name": "MOSS · 结构控制",
+    "inputs": {
+      "adapter": {
+        "name": "控制适配器"
+      },
+      "image": {
+        "name": "图片"
+      },
+      "kind": {
+        "name": "控制类型"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "start": {
+        "name": "开始比例"
+      },
+      "end": {
+        "name": "结束比例"
+      },
+      "lora_strength": {
+        "name": "控制 LoRA 强度"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "结构控制"
+      }
+    }
+  },
+  "MossBridgeRefine": {
+    "display_name": "MOSS · 独立精修",
+    "inputs": {
+      "image": {
+        "name": "图片"
+      },
+      "prompt": {
+        "name": "正向提示词"
+      },
+      "negative": {
+        "name": "反向提示词"
+      },
+      "scale": {
+        "name": "放大倍数"
+      },
+      "strength": {
+        "name": "强度"
+      },
+      "seed": {
+        "name": "随机种子"
+      },
+      "steps": {
+        "name": "采样步数"
+      },
+      "cfg": {
+        "name": "引导强度"
+      },
+      "sampler": {
+        "name": "采样器"
+      },
+      "scheduler": {
+        "name": "调度器"
+      },
+      "keep_alive": {
+        "name": "显存保留（秒）"
+      },
+      "model": {
+        "name": "模型"
+      },
+      "lora": {
+        "name": "LoRA"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图片"
+      },
+      "1": {
+        "name": "推理信息"
+      }
+    }
+  }
+}

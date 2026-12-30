@@ -1,10 +1,28 @@
 # MOSS-Image C++ / CUDA · ComfyUI 插件
 
-[English](README.md) · [下载 v0.1.1](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.1.1) · [四套示例](example_workflows)
+[English](README.md) · [下载 v0.2.0](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.2.0) · [八套示例](example_workflows)
 
 在 ComfyUI 里调用 **MossInfer 的 C++ / CUDA 引擎**。Python 节点负责参数、进度和图像传递，推理由本地 `moss-server` 完成，不额外开放端口。可与原版 PyTorch 工作流共存，不需要再下载一整套模型。
 
 已在 Linux、RTX 3080 10 GB 上通过 API 实测。Windows 已适配可执行文件路径，但尚未实机验证。仅面向 NVIDIA 单卡。这是独立社区插件。
+
+## v0.2.0 · 选哪套工作流
+
+| 示例 | 适合场景 |
+| --- | --- |
+| **05 一键文生图** | 一个生成节点，旁边预览实际提示词、用时和图片。 |
+| **06 模块化文生图** | 模型、采样、扩写、SLG、高清重绘分开接入生成器，采样设置可换成画质预设。 |
+| **07 可展开子图** | 外面是简洁控制面板，打开子图就能调整 06 的六个模块。 |
+| **08 独立精修** | 分别保存原图和精修图。首轮保留引擎 30 秒供下游复用，精修完成即释放。也可改接「加载图像」，另填提示词处理已有图片。 |
+
+![可展开控制面板](docs/subgraph.png)
+
+![模块化工作流](docs/modular.png)
+
+- **智能扩写**默认开，调用 ComfyUI 本地 `TextGenerateV2` 和下列 Qwen 编码器，可能改用英文描述。可以预览最终提示词；想逐字使用原文就关闭扩写。扩写参考图只影响描述，要直接编辑图片请用「参考图编辑」。旧版 ComfyUI 缺少相应文本生成能力时可关闭扩写。启用扩写会先释放常驻的 C++ 引擎，避免与 Qwen 争用显存。
+- **高清二次重绘**默认关。建议从 1.5 倍、强度 0.35 开始，二次步数 0 表示沿用首轮。它在同一请求里画两遍，改参数会重跑原图。**独立精修**则单独使用图生图：固定种子且上游缓存仍在时，只改精修参数不重跑首轮。重启前保存原图。强度越高，变化通常越大。每轮边长 256–4096、16 对齐，总像素不超过 4,194,304。
+- **模型选择**可切换兼容权重，显存紧张选 `min_memory`。实测为默认 SFT INT8 / high。画质预设分别为 10、25、36 步。可选串联 LoRA；图像输入三选一：图生图、局部重绘（同尺寸遮罩，白色重绘）、参考图编辑。每次接一张 RGB 图。结构控制为实验功能，需在 `models/controlnet` 提供匹配的 MOSS 适配器，未用真实控制权重验收，不能直接拿普通 ControlNet 代替。
+- 模块传递**配置**而不是 PyTorch `MODEL` 或 `LATENT`，采样和 VAE 解码在 C++ 引擎内完成。`info` 包含实际输出尺寸和 `timings_s` 分阶段耗时。旧版 `MossBridgeGenerate` 与 01–04 工作流保留。升级后重启后端、刷新网页，勿重复安装。离线测试：在插件目录运行 `python -m unittest discover -s tests`。
 
 ## 安装
 

@@ -1,0 +1,1292 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 4,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        370,
+        180
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 07 · 可展开子图\n\n左侧写提示词，中间调整画幅和采样。打开子图即可修改六个内部节点。参考图仅用于扩写。"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        0,
+        240
+      ],
+      "size": [
+        390,
+        250
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "画面描述",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "黄昏的小镇屋顶上空，一头巨大的蓝鲸缓缓游过云层；街灯初亮，暖金色的窗光映着远处的山，宁静而梦幻的电影感插画。"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "e10eda3d-b5b9-40cb-85b8-966140505061",
+      "pos": [
+        480,
+        0
+      ],
+      "size": [
+        430,
+        720
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt",
+          "label": "正向提示词",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "enabled",
+          "label": "智能扩写",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "enabled"
+          }
+        },
+        {
+          "name": "enhance_seed",
+          "label": "扩写种子",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "enhance_seed"
+          }
+        },
+        {
+          "name": "negative",
+          "label": "反向提示词",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "negative"
+          }
+        },
+        {
+          "name": "width",
+          "label": "宽度",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "label": "高度",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "seed",
+          "label": "随机种子",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "label": "采样步数",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "cfg",
+          "label": "引导强度",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "sampler",
+          "label": "采样器",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "scheduler",
+          "label": "调度器",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "hires",
+          "label": "高清二次重绘",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "hires"
+          }
+        },
+        {
+          "name": "scale",
+          "label": "放大倍数",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "scale"
+          }
+        },
+        {
+          "name": "strength",
+          "label": "二次重绘强度",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "slg",
+          "label": "跳层引导",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "slg"
+          }
+        },
+        {
+          "name": "image",
+          "label": "扩写参考图",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "MOSS 文生图 · 双击展开",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "黄昏的小镇屋顶上空，一头巨大的蓝鲸缓缓游过云层；街灯初亮，暖金色的窗光映着远处的山，宁静而梦幻的电影感插画。",
+        true,
+        0,
+        "模糊，水印，文字，过度饱和",
+        1024,
+        1024,
+        42,
+        25,
+        2.5,
+        "er_sde",
+        "simple",
+        false,
+        1.5,
+        0.35,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "type": "SaveImage",
+      "pos": [
+        1000,
+        0
+      ],
+      "size": [
+        430,
+        480
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "保存图像",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "moss_image_t2i"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        1000,
+        540
+      ],
+      "size": [
+        360,
+        230
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "实际提示词",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 6,
+      "type": "PreviewAny",
+      "pos": [
+        1410,
+        540
+      ],
+      "size": [
+        360,
+        230
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "运行信息",
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      1,
+      5,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      3,
+      2,
+      6,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        100,
+        100
+      ]
+    }
+  },
+  "version": 0.4,
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "e10eda3d-b5b9-40cb-85b8-966140505061",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 7,
+          "lastLinkId": 40,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "MOSS 文生图 · 可展开",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -300,
+            20,
+            190,
+            400
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1430,
+            280,
+            175,
+            115
+          ]
+        },
+        "inputs": [
+          {
+            "id": "f0a94699-3553-41fd-a7bf-61189ddbecbd",
+            "name": "prompt",
+            "label": "正向提示词",
+            "type": "STRING",
+            "linkIds": [
+              11
+            ],
+            "pos": [
+              -135,
+              55
+            ]
+          },
+          {
+            "id": "467fc603-d270-4f33-8778-663bbf647b14",
+            "name": "enabled",
+            "label": "智能扩写",
+            "type": "BOOLEAN",
+            "linkIds": [
+              12
+            ],
+            "pos": [
+              -135,
+              75
+            ]
+          },
+          {
+            "id": "3f9f1b71-0481-4c3d-aa95-476837bc9e25",
+            "name": "enhance_seed",
+            "label": "扩写种子",
+            "type": "INT",
+            "linkIds": [
+              13
+            ],
+            "pos": [
+              -135,
+              95
+            ]
+          },
+          {
+            "id": "753e7d00-727d-40b0-aa78-7bea6d16dd51",
+            "name": "negative",
+            "label": "反向提示词",
+            "type": "STRING",
+            "linkIds": [
+              14
+            ],
+            "pos": [
+              -135,
+              115
+            ]
+          },
+          {
+            "id": "ccc2f273-333c-4c81-90d3-e504765e9a95",
+            "name": "width",
+            "label": "宽度",
+            "type": "INT",
+            "linkIds": [
+              15
+            ],
+            "pos": [
+              -135,
+              135
+            ]
+          },
+          {
+            "id": "f8295aab-22af-404b-a90f-086c80b33624",
+            "name": "height",
+            "label": "高度",
+            "type": "INT",
+            "linkIds": [
+              16
+            ],
+            "pos": [
+              -135,
+              155
+            ]
+          },
+          {
+            "id": "0aa3b631-becb-41ae-8e67-64f4342a77ba",
+            "name": "seed",
+            "label": "随机种子",
+            "type": "INT",
+            "linkIds": [
+              17
+            ],
+            "pos": [
+              -135,
+              175
+            ]
+          },
+          {
+            "id": "554c6e08-01a8-4411-82c5-3d890420bbae",
+            "name": "steps",
+            "label": "采样步数",
+            "type": "INT",
+            "linkIds": [
+              18
+            ],
+            "pos": [
+              -135,
+              195
+            ]
+          },
+          {
+            "id": "0e0e2c16-19ca-4374-87cb-ae22c3c8bc22",
+            "name": "cfg",
+            "label": "引导强度",
+            "type": "FLOAT",
+            "linkIds": [
+              19
+            ],
+            "pos": [
+              -135,
+              215
+            ]
+          },
+          {
+            "id": "beebd7ca-d7eb-4bb3-b0fa-0555d2c6974e",
+            "name": "sampler",
+            "label": "采样器",
+            "type": "COMBO",
+            "linkIds": [
+              20
+            ],
+            "pos": [
+              -135,
+              235
+            ]
+          },
+          {
+            "id": "6289655c-fb4f-4ea0-9b95-4bc3a6322a0d",
+            "name": "scheduler",
+            "label": "调度器",
+            "type": "COMBO",
+            "linkIds": [
+              21
+            ],
+            "pos": [
+              -135,
+              255
+            ]
+          },
+          {
+            "id": "1c6e4e11-8249-429c-905f-5e48ab2e9fc5",
+            "name": "hires",
+            "label": "高清二次重绘",
+            "type": "BOOLEAN",
+            "linkIds": [
+              22
+            ],
+            "pos": [
+              -135,
+              275
+            ]
+          },
+          {
+            "id": "bc3a31c6-55f0-4e37-80f6-5f5480905ee1",
+            "name": "scale",
+            "label": "放大倍数",
+            "type": "FLOAT",
+            "linkIds": [
+              23
+            ],
+            "pos": [
+              -135,
+              295
+            ]
+          },
+          {
+            "id": "199c087c-dd03-4c7d-a0ea-fd020f198403",
+            "name": "strength",
+            "label": "二次重绘强度",
+            "type": "FLOAT",
+            "linkIds": [
+              24
+            ],
+            "pos": [
+              -135,
+              315
+            ]
+          },
+          {
+            "id": "90f508ed-7e10-420d-b14b-7dc14f4c18ed",
+            "name": "slg",
+            "label": "跳层引导",
+            "type": "BOOLEAN",
+            "linkIds": [
+              25
+            ],
+            "pos": [
+              -135,
+              335
+            ]
+          },
+          {
+            "id": "71dc8b47-2777-4c76-a571-7c4a2402fdaa",
+            "name": "image",
+            "label": "扩写参考图",
+            "type": "IMAGE",
+            "linkIds": [
+              26
+            ],
+            "pos": [
+              -135,
+              355
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "a89ba855-1575-4956-bd51-0d32a82376e8",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              6
+            ],
+            "pos": [
+              1450,
+              310
+            ]
+          },
+          {
+            "id": "703a8200-791d-4505-a3a2-359ca2b36019",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              7
+            ],
+            "pos": [
+              1450,
+              330
+            ]
+          },
+          {
+            "id": "525b41d6-1641-407a-b469-d7961c31e8bc",
+            "name": "info",
+            "type": "STRING",
+            "linkIds": [
+              8
+            ],
+            "pos": [
+              1450,
+              350
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 2,
+            "type": "MossBridgeEnhance",
+            "pos": [
+              420,
+              0
+            ],
+            "size": [
+              400,
+              250
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 26
+              },
+              {
+                "name": "prompt",
+                "type": "STRING",
+                "link": 11,
+                "widget": {
+                  "name": "prompt"
+                }
+              },
+              {
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "link": 12,
+                "widget": {
+                  "name": "enabled"
+                }
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 13,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "prompt",
+                "type": "STRING",
+                "links": [
+                  3,
+                  7
+                ]
+              }
+            ],
+            "title": "提示词增强",
+            "properties": {
+              "Node name for S&R": "MossBridgeEnhance"
+            },
+            "widgets_values": [
+              "黄昏的小镇屋顶上空，一头巨大的蓝鲸缓缓游过云层；街灯初亮，暖金色的窗光映着远处的山，宁静而梦幻的电影感插画。",
+              true,
+              0
+            ]
+          },
+          {
+            "id": 3,
+            "type": "MossBridgeModel",
+            "pos": [
+              0,
+              240
+            ],
+            "size": [
+              370,
+              260
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "model",
+                "type": "MOSS_MODEL",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "模型配置",
+            "properties": {
+              "Node name for S&R": "MossBridgeModel"
+            },
+            "widgets_values": [
+              "moss_image_sft_int8_convrot.safetensors",
+              "qwen3.5_9b_w4a8_gptq.safetensors",
+              "flux2-vae_small.safetensors",
+              "balanced",
+              "high"
+            ]
+          },
+          {
+            "id": 4,
+            "type": "MossBridgeSampling",
+            "pos": [
+              0,
+              550
+            ],
+            "size": [
+              370,
+              240
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 17,
+                "widget": {
+                  "name": "seed"
+                }
+              },
+              {
+                "name": "steps",
+                "type": "INT",
+                "link": 18,
+                "widget": {
+                  "name": "steps"
+                }
+              },
+              {
+                "name": "cfg",
+                "type": "FLOAT",
+                "link": 19,
+                "widget": {
+                  "name": "cfg"
+                }
+              },
+              {
+                "name": "sampler",
+                "type": "COMBO",
+                "link": 20,
+                "widget": {
+                  "name": "sampler"
+                }
+              },
+              {
+                "name": "scheduler",
+                "type": "COMBO",
+                "link": 21,
+                "widget": {
+                  "name": "scheduler"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "sampling",
+                "type": "MOSS_SAMPLING",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "title": "采样配置",
+            "properties": {
+              "Node name for S&R": "MossBridgeSampling"
+            },
+            "widgets_values": [
+              42,
+              25,
+              2.5,
+              "er_sde",
+              "simple"
+            ]
+          },
+          {
+            "id": 5,
+            "type": "MossBridgeHires",
+            "pos": [
+              420,
+              330
+            ],
+            "size": [
+              370,
+              200
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "link": 22,
+                "widget": {
+                  "name": "enabled"
+                }
+              },
+              {
+                "name": "scale",
+                "type": "FLOAT",
+                "link": 23,
+                "widget": {
+                  "name": "scale"
+                }
+              },
+              {
+                "name": "strength",
+                "type": "FLOAT",
+                "link": 24,
+                "widget": {
+                  "name": "strength"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "hires",
+                "type": "MOSS_HIRES",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "title": "高清修复",
+            "properties": {
+              "Node name for S&R": "MossBridgeHires"
+            },
+            "widgets_values": [
+              false,
+              1.5,
+              0.35,
+              0
+            ]
+          },
+          {
+            "id": 6,
+            "type": "MossBridgeSLG",
+            "pos": [
+              420,
+              590
+            ],
+            "size": [
+              370,
+              220
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "enabled",
+                "type": "BOOLEAN",
+                "link": 25,
+                "widget": {
+                  "name": "enabled"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "slg",
+                "type": "MOSS_SLG",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "title": "SLG 配置",
+            "properties": {
+              "Node name for S&R": "MossBridgeSLG"
+            },
+            "widgets_values": [
+              false,
+              "22",
+              1.0,
+              0.0,
+              0.5
+            ]
+          },
+          {
+            "id": 7,
+            "type": "MossBridgeRender",
+            "pos": [
+              880,
+              30
+            ],
+            "size": [
+              430,
+              460
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MOSS_MODEL",
+                "link": 1
+              },
+              {
+                "name": "sampling",
+                "type": "MOSS_SAMPLING",
+                "link": 2
+              },
+              {
+                "name": "prompt",
+                "type": "STRING",
+                "link": 3,
+                "widget": {
+                  "name": "prompt"
+                }
+              },
+              {
+                "name": "hires",
+                "type": "MOSS_HIRES",
+                "link": 4
+              },
+              {
+                "name": "slg",
+                "type": "MOSS_SLG",
+                "link": 5
+              },
+              {
+                "name": "lora",
+                "type": "MOSS_LORA",
+                "link": null
+              },
+              {
+                "name": "source",
+                "type": "MOSS_SOURCE",
+                "link": null
+              },
+              {
+                "name": "control",
+                "type": "MOSS_CONTROL",
+                "link": null
+              },
+              {
+                "name": "negative",
+                "type": "STRING",
+                "link": 14,
+                "widget": {
+                  "name": "negative"
+                }
+              },
+              {
+                "name": "width",
+                "type": "INT",
+                "link": 15,
+                "widget": {
+                  "name": "width"
+                }
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "link": 16,
+                "widget": {
+                  "name": "height"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "links": [
+                  6
+                ]
+              },
+              {
+                "name": "info",
+                "type": "STRING",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "title": "渲染图像",
+            "properties": {
+              "Node name for S&R": "MossBridgeRender"
+            },
+            "widgets_values": [
+              "黄昏的小镇屋顶上空，一头巨大的蓝鲸缓缓游过云层；街灯初亮，暖金色的窗光映着远处的山，宁静而梦幻的电影感插画。",
+              "模糊，水印，文字，过度饱和",
+              1024,
+              1024,
+              0
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "MOSS_MODEL"
+          },
+          {
+            "id": 2,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 1,
+            "type": "MOSS_SAMPLING"
+          },
+          {
+            "id": 3,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 3,
+            "type": "MOSS_HIRES"
+          },
+          {
+            "id": 5,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 4,
+            "type": "MOSS_SLG"
+          },
+          {
+            "id": 6,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 7,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 8,
+            "origin_id": 7,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 11,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 12,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 13,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 2,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 14,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 7,
+            "target_slot": 8,
+            "type": "STRING"
+          },
+          {
+            "id": 15,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 7,
+            "target_slot": 9,
+            "type": "INT"
+          },
+          {
+            "id": 16,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 7,
+            "target_slot": 10,
+            "type": "INT"
+          },
+          {
+            "id": 17,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 18,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 19,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 4,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 20,
+            "origin_id": -10,
+            "origin_slot": 9,
+            "target_id": 4,
+            "target_slot": 3,
+            "type": "COMBO"
+          },
+          {
+            "id": 21,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 4,
+            "target_slot": 4,
+            "type": "COMBO"
+          },
+          {
+            "id": 22,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 23,
+            "origin_id": -10,
+            "origin_slot": 12,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 24,
+            "origin_id": -10,
+            "origin_slot": 13,
+            "target_id": 5,
+            "target_slot": 2,
+            "type": "FLOAT"
+          },
+          {
+            "id": 25,
+            "origin_id": -10,
+            "origin_slot": 14,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 26,
+            "origin_id": -10,
+            "origin_slot": 15,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "IMAGE"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "id": "7ee78e97-8d19-418a-957d-a64d8707e599",
+  "revision": 0
+}
