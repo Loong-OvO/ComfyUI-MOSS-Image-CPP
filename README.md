@@ -1,19 +1,25 @@
 # MOSS-Image C++ / CUDA for ComfyUI
 
-[简体中文](README.zh-CN.md) · [Download v0.2.0](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.2.0) · [Example workflows](example_workflows)
+[简体中文](README.zh-CN.md) · [Download v0.2.1](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.2.1) · [Example workflows](example_workflows)
 
 Run [MOSS-Image SFT](https://github.com/OpenMOSS/MOSS-Image) with the **MossInfer C++ / CUDA backend** inside ComfyUI. A Python custom node sends requests to a local `moss-server` process over stdin/stdout and returns a standard `IMAGE` and a JSON timing string. No extra HTTP server. Keep your original PyTorch workflows alongside it.
 
 **Linux / NVIDIA tested** on an RTX 3080 10 GB. Windows NVIDIA executable discovery is implemented, but Windows inference has not yet been tested. Not a CPU, AMD or multi-GPU backend. This is an independent integration, not an official OpenMOSS or ComfyUI release.
 
-## v0.2.0 · Pick your workflow
+## v0.2.1 · Pick your workflow
+
+Start with **05**. Download the JSON and drag it onto the ComfyUI canvas. Examples 05–08 use the newer nodes; 01–04 retain the legacy generator.
 
 | Example | Use it for |
 | --- | --- |
-| **05 · Simple** | A single Python node, plus previews and Save Image. Start here for a quick render. |
-| **06 · Modular** | Connect Model Loader, Sampling (or Quality Preset), Prompt Enhancer, SLG and Hires Fix to Render. |
-| **07 · Subgraph** | A compact panel exposing the main parameters. Open it to edit the same six modules as 06. |
-| **08 · Refine** | Save a first pass and refine it separately. The first node keeps the engine warm for up to 30 seconds; Refine releases it. Reconnect to Load Image and supply a prompt to work on an existing PNG. |
+| [05 · Simple](example_workflows/05%20%E4%B8%80%E9%94%AE%E6%96%87%E7%94%9F%E5%9B%BE.json) | A single Python node, plus previews and Save Image. Start here for a quick render. |
+| [06 · Modular](example_workflows/06%20%E6%A8%A1%E5%9D%97%E5%8C%96%E6%96%87%E7%94%9F%E5%9B%BE.json) | Connect Model Loader, Sampling (or Quality Preset), Prompt Enhancer, SLG and Hires Fix to Render. |
+| [07 · Subgraph](example_workflows/07%20%E5%8F%AF%E5%B1%95%E5%BC%80%E5%AD%90%E5%9B%BE.json) | A compact panel exposing the main parameters. Open it to edit the same six modules as 06. |
+| [08 · Refine](example_workflows/08%20%E7%8B%AC%E7%AB%8B%E7%B2%BE%E4%BF%AE.json) | Save a first pass and refine it separately. The first node keeps the engine warm for up to 30 seconds; Refine releases it. Reconnect to Load Image and supply a prompt to work on an existing PNG. |
+| [01 · Chinese prompts](example_workflows/01%20%E4%B8%AD%E6%96%87%E6%96%87%E7%94%9F%E5%9B%BE.json) | Enter the subject above and exclusions below. For a quick start, try 05. |
+| [02 · Poster layout](example_workflows/02%20%E6%8B%96%E6%A1%86%E5%88%86%E5%8C%BA%E6%B5%B7%E6%8A%A5.json) | Enable **Nodes 2.0** in the ComfyUI menu to draw boxes. Edit the scene in the upstream layout node. |
+| [03 · Composition study](example_workflows/03%20%E6%B5%B7%E6%BB%A8%E5%B0%91%E5%A5%B3%E8%83%8C%E5%BD%B1.json) | Keep the framing and lighting, then change the subject or location. |
+| [04 · Reference editing](example_workflows/04%20%E5%8F%82%E8%80%83%E5%9B%BE%E7%BC%96%E8%BE%91.json) | Select a local file in Load Image, then describe the change, e.g. “Turn the sky into a sunset.” |
 
 ![Expandable MOSS subgraph](docs/subgraph.png)
 

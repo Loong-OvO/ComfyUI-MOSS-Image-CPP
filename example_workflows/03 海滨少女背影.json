@@ -1,7 +1,7 @@
 {
   "id": "b17915a1-a461-4124-831d-379c00a1d4a8",
   "revision": 0,
-  "last_node_id": 18,
+  "last_node_id": 19,
   "last_link_id": 22,
   "nodes": [
     {
@@ -145,6 +145,30 @@
       },
       "widgets_values": [
         "MOSS_CPP/"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "pos": [
+        300,
+        -40
+      ],
+      "size": [
+        380,
+        215
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 03 海滨少女背影 · Composition study\n\n这是构图示例。保留景别与光线描述，替换人物或地点，就能对比不同主题。\n\nKeep the framing and lighting, then change the subject or location."
       ]
     }
   ],

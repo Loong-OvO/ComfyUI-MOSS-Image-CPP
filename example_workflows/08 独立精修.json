@@ -10,8 +10,8 @@
         0
       ],
       "size": [
-        370,
-        180
+        380,
+        215
       ],
       "flags": {},
       "order": 1,
@@ -23,7 +23,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "## 08 · 原图与独立精修\n\n使用固定种子。只改精修节点时，ComfyUI 可复用上游缓存。将图片和提示词改接到本地素材即可处理已有作品。"
+        "## 08 独立精修 · Refine\n\n固定种子，只调精修可复用上游缓存。处理已有图片时，改接「加载图像」并另填提示词。\n\nKeep the seed fixed to reuse the first pass. For existing images, connect Load Image and supply a prompt."
       ]
     },
     {

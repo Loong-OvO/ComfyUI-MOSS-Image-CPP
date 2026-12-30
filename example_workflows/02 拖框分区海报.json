@@ -1,7 +1,7 @@
 {
   "id": "21b30997-9650-409b-81d5-0b5111de385a",
   "revision": 0,
-  "last_node_id": 27,
+  "last_node_id": 28,
   "last_link_id": 67,
   "nodes": [
     {
@@ -417,6 +417,30 @@
       },
       "widgets_values": [
         "MOSS_CPP/"
+      ]
+    },
+    {
+      "id": 28,
+      "type": "MarkdownNote",
+      "pos": [
+        -1190,
+        240
+      ],
+      "size": [
+        380,
+        215
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 02 拖框分区海报 · Poster layout\n\n先在 ComfyUI 菜单开启 **Nodes 2.0**，才能在「创建边界框」里拖框。场景描述在上游排版节点修改。\n\nEnable **Nodes 2.0** in the ComfyUI menu to draw boxes. Edit the scene in the upstream layout node."
       ]
     }
   ],

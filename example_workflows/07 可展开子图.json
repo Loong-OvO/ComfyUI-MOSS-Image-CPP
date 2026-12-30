@@ -10,8 +10,8 @@
         0
       ],
       "size": [
-        370,
-        180
+        380,
+        215
       ],
       "flags": {},
       "order": 1,
@@ -23,7 +23,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "## 07 · 可展开子图\n\n左侧写提示词，中间调整画幅和采样。打开子图即可修改六个内部节点。参考图仅用于扩写。"
+        "## 07 可展开子图 · Subgraph\n\n左侧写提示词，中间调整画幅与采样。展开子图可修改六个模块。参考图仅用于扩写。\n\nExpand the subgraph to edit all six modules. Reference images only guide prompt enhancement."
       ]
     },
     {

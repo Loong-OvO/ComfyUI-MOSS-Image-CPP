@@ -1,19 +1,25 @@
 # MOSS-Image C++ / CUDA · ComfyUI 插件
 
-[English](README.md) · [下载 v0.2.0](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.2.0) · [八套示例](example_workflows)
+[English](README.md) · [下载 v0.2.1](https://github.com/Loong-OvO/ComfyUI-MOSS-Image-CPP/releases/tag/v0.2.1) · [八套示例](example_workflows)
 
 在 ComfyUI 里调用 **MossInfer 的 C++ / CUDA 引擎**。Python 节点负责参数、进度和图像传递，推理由本地 `moss-server` 完成，不额外开放端口。可与原版 PyTorch 工作流共存，不需要再下载一整套模型。
 
 已在 Linux、RTX 3080 10 GB 上通过 API 实测。Windows 已适配可执行文件路径，但尚未实机验证。仅面向 NVIDIA 单卡。这是独立社区插件。
 
-## v0.2.0 · 选哪套工作流
+## v0.2.1 · 选哪套工作流
+
+第一次用先下载 **05** 的 JSON，拖入 ComfyUI 画布。05–08 使用新版节点，01–04 保留旧版生成节点。
 
 | 示例 | 适合场景 |
 | --- | --- |
-| **05 一键文生图** | 一个生成节点，旁边预览实际提示词、用时和图片。 |
-| **06 模块化文生图** | 模型、采样、扩写、SLG、高清重绘分开接入生成器，采样设置可换成画质预设。 |
-| **07 可展开子图** | 外面是简洁控制面板，打开子图就能调整 06 的六个模块。 |
-| **08 独立精修** | 分别保存原图和精修图。首轮保留引擎 30 秒供下游复用，精修完成即释放。也可改接「加载图像」，另填提示词处理已有图片。 |
+| [05 一键文生图](example_workflows/05%20%E4%B8%80%E9%94%AE%E6%96%87%E7%94%9F%E5%9B%BE.json) | 一个生成节点，旁边预览实际提示词、用时和图片。 |
+| [06 模块化文生图](example_workflows/06%20%E6%A8%A1%E5%9D%97%E5%8C%96%E6%96%87%E7%94%9F%E5%9B%BE.json) | 模型、采样、扩写、SLG、高清重绘分开接入生成器，采样设置可换成画质预设。 |
+| [07 可展开子图](example_workflows/07%20%E5%8F%AF%E5%B1%95%E5%BC%80%E5%AD%90%E5%9B%BE.json) | 外面是简洁控制面板，打开子图就能调整 06 的六个模块。 |
+| [08 独立精修](example_workflows/08%20%E7%8B%AC%E7%AB%8B%E7%B2%BE%E4%BF%AE.json) | 分别保存原图和精修图。首轮保留引擎 30 秒供下游复用，精修完成即释放。也可改接「加载图像」，另填提示词处理已有图片。 |
+| [01 中文文生图](example_workflows/01%20%E4%B8%AD%E6%96%87%E6%96%87%E7%94%9F%E5%9B%BE.json) | 在生成节点上方填写想画的内容，下方填写要避免的内容。首次试跑也可直接用 05。 |
+| [02 拖框分区海报](example_workflows/02%20%E6%8B%96%E6%A1%86%E5%88%86%E5%8C%BA%E6%B5%B7%E6%8A%A5.json) | 先在 ComfyUI 菜单开启 **Nodes 2.0**，才能在「创建边界框」里拖框。场景描述在上游排版节点修改。 |
+| [03 海滨少女背影](example_workflows/03%20%E6%B5%B7%E6%BB%A8%E5%B0%91%E5%A5%B3%E8%83%8C%E5%BD%B1.json) | 这是构图示例。保留景别与光线描述，替换人物或地点，就能对比不同主题。 |
+| [04 参考图编辑](example_workflows/04%20%E5%8F%82%E8%80%83%E5%9B%BE%E7%BC%96%E8%BE%91.json) | 先在「加载图像」选择本地图片，再把正向提示词改为编辑指令，例如“把天空改成晚霞”。 |
 
 ![可展开控制面板](docs/subgraph.png)
 

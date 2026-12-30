@@ -10,8 +10,8 @@
         0
       ],
       "size": [
-        370,
-        180
+        380,
+        215
       ],
       "flags": {},
       "order": 1,
@@ -23,7 +23,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "## 06 · 模块化文生图\n\n模型、采样、高清修复和 SLG 独立配置；默认关闭后两项。"
+        "## 06 模块化文生图 · Modular\n\n先调采样，再分别试用高清修复和 SLG，便于对比效果。\n\nTune sampling first. Test Hires Fix and SLG separately."
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "id": "310d5aa7-460c-4997-92d4-e482f28831ea",
   "revision": 0,
-  "last_node_id": 18,
+  "last_node_id": 19,
   "last_link_id": 22,
   "nodes": [
     {
@@ -182,6 +182,30 @@
       },
       "widgets_values": [
         "MOSS_CPP/"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "pos": [
+        -200,
+        0
+      ],
+      "size": [
+        380,
+        215
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 04 参考图编辑 · Reference editing\n\n先在「加载图像」选择本地图片，再把正向提示词改为编辑指令，例如“把天空改成晚霞”。\n\nSelect a local file in Load Image, then describe the change, e.g. “Turn the sky into a sunset.”"
       ]
     }
   ],

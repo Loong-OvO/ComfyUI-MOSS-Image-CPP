@@ -1,7 +1,7 @@
 {
   "id": "b920221b-d697-425d-985e-576c0784c33b",
   "revision": 0,
-  "last_node_id": 18,
+  "last_node_id": 19,
   "last_link_id": 22,
   "nodes": [
     {
@@ -145,6 +145,30 @@
       },
       "widgets_values": [
         "MOSS_CPP/"
+      ]
+    },
+    {
+      "id": 19,
+      "type": "MarkdownNote",
+      "pos": [
+        300,
+        -40
+      ],
+      "size": [
+        380,
+        215
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "## 01 中文文生图 · Chinese prompts\n\n在生成节点上方填写想画的内容，下方填写要避免的内容。首次试跑也可直接用 05。\n\nEnter the subject above and exclusions below. For a quick start, try 05."
       ]
     }
   ],

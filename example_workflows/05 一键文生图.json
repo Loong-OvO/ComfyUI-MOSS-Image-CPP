@@ -10,8 +10,8 @@
         0
       ],
       "size": [
-        370,
-        180
+        380,
+        215
       ],
       "flags": {},
       "order": 1,
@@ -23,7 +23,7 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "## 05 · 一键文生图\n\n编辑提示词后加入队列。提示词增强默认开启；需要原文时可关闭。"
+        "## 05 一键文生图 · Simple\n\n改提示词后加入队列。要直接使用原文，请关闭提示词增强。\n\nEdit the prompt and queue. Disable enhancement to keep the original text."
       ]
     },
     {
